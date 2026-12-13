@@ -10,7 +10,7 @@ router.post('/calculate-bmi', (req, res) => {
   if (!(weight > 0 && Number.isFinite(weight) && height > 0 && height <= 3)) {
     return res.status(400).render('index', {
       result: null,
-      error: 'Введите положительный вес (кг) и рост в метрах (не больше 3).'
+      error: 'Enter a positive weight (kg) and a height in meters (3 or less).'
     });
   }
   const bmi = calculateBMI(weight, height);
